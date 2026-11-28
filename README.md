@@ -22,13 +22,28 @@ python -m http.server 5500
 
 Depois abra http://localhost:5500.
 
+## Onde o site fica
+
+- **Projeto** (`RgoSL/Artemis`, branch `webvitrine`): o site fica na pasta `webvitrine/`. É aqui que se edita.
+- **Publicação** (`EnzoCostaPaz/WebVitrine-Artemis`, branch `main`): cópia só da pasta, com o `index.html` na raiz. É este repositório que a Vercel usa.
+
 ## Publicar na Vercel
 
-1. Envie o repositório para o GitHub.
-2. Na Vercel, clique em **Add New → Project** e importe o repositório.
-3. Em **Root Directory**, escolha `webvitrine`.
-4. Em **Framework Preset**, escolha **Other**. Deixe **Build Command** e **Output Directory** vazios.
-5. Clique em **Deploy**.
+1. Na Vercel, clique em **Add New → Project** e importe `EnzoCostaPaz/WebVitrine-Artemis`.
+2. Em **Framework Preset**, escolha **Other**. Deixe **Root Directory**, **Build Command** e **Output Directory** como estão.
+3. Clique em **Deploy**.
+
+> Se um dia importar o repositório do projeto (`RgoSL/Artemis`) em vez do de publicação, escolha `webvitrine` como **Root Directory** e `webvitrine` como **Production Branch**.
+
+## Atualizar o site publicado
+
+Depois de commitar as mudanças na branch `webvitrine` do projeto, rode na raiz do projeto (`F:\Faculdade\PI\Artemis`):
+
+```powershell
+git push vitrine "$(git subtree split --prefix=webvitrine):main"
+```
+
+O comando separa só a pasta `webvitrine` e envia para o repositório de publicação. A Vercel atualiza o site sozinha.
 
 ## Acessibilidade aplicada
 
